@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jose Rizal: A Life in Time</title>
+  <meta name="description" content="An interactive timeline of the life of Dr. Jose Rizal, from his birth in 1861 to his execution in 1896." />
+
+  <!-- Google Fonts: Playfair Display (headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-view="timeline">
+
+  <!-- Scroll progress bar (width is set by script.js) -->
+  <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="hero__inner">
+      <img class="hero__img" src="images/rizal-photo.webp" alt="Black-and-white portrait photograph of Jose Rizal" />
+      <p class="hero__dates">1861 – 1896</p>
+      <!-- EDIT: hero title, subtitle and button text -->
+      <h1 class="hero__title">JOSE RIZAL: A Life in Time</h1>
+      <p class="hero__sub">Follow the life of the Philippines' national hero, from a childhood in Calamba to the morning at Bagumbayan, one year at a time.</p>
+      <a href="#timeline" class="btn" id="startBtn">Start the Timeline</a>
+    </div>
+  </header>
+
+  <!-- ===== STICKY YEAR NAV + VIEW TOGGLE ===== -->
+  <div class="bar" id="bar">
+    <nav class="bar__years" id="yearNav" aria-label="Jump to a year"></nav>
+    <div class="toggle" role="group" aria-label="Choose view">
+      <button class="toggle__btn is-on" data-view="timeline" aria-pressed="true">Timeline View</button>
+      <button class="toggle__btn" data-view="detail" aria-pressed="false">Detail View</button>
+    </div>
+  </div>
+
+  <!-- ===== TIMELINE (filled in by script.js from the EVENTS list) ===== -->
+  <main id="timeline" class="timeline" aria-label="Timeline of Jose Rizal's life"></main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <img class="footer__img" src="images/rizal-painting.webp" alt="Painted portrait of Jose Rizal" loading="lazy" />
+    <p class="footer__quote">“He who does not know how to look back at where he came from will never get to his destination.”</p>
+    <p class="footer__note">Attributed to Jose Rizal. Dates and details are summarized for study; always confirm with your teacher's required references.</p>
+    <p class="footer__note">© <span id="year"></span> Jose Rizal: A Life in Time. Student project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

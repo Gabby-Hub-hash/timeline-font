@@ -1,0 +1,132 @@
+/* =========================================================
+   JOSE RIZAL TIMELINE - style.css
+   Change colors/fonts in the :root block below.
+   ========================================================= */
+:root {
+  --paper: #FAF6EF;      /* background */
+  --ink: #1A1A1A;        /* main text */
+  --gold: #C9A227;       /* accent */
+  --gold-soft: #F1E6BE;  /* light gold tint */
+  --brown: #6B5640;      /* secondary text */
+  --line: #D9CFBD;       /* borders and the timeline line */
+  --card: #FFFDF8;       /* card surface */
+  --head: "Playfair Display", Georgia, serif;
+  --body: "Inter", system-ui, sans-serif;
+  --bar-h: 64px;         /* height of sticky bar (used for scroll offset) */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.7 var(--body); }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- Progress bar ---------- */
+.progress { position: fixed; inset: 0 0 auto 0; height: 5px; background: transparent; z-index: 100; }
+.progress__bar { height: 100%; width: 0; background: var(--gold); }
+
+/* ---------- Hero ---------- */
+.hero { min-height: 88vh; display: grid; place-items: center; text-align: center; padding: 5rem 1.25rem 4rem;
+  background: radial-gradient(ellipse at 50% 0%, var(--gold-soft), transparent 65%), var(--paper); }
+.hero__inner { max-width: 46rem; animation: rise .9s ease both; }
+.hero__dates { font-family: var(--head); font-size: 1.15rem; color: var(--gold); margin: 0 0 1rem; letter-spacing: .08em; }
+.hero__title { font-family: var(--head); font-weight: 900; font-size: clamp(2.6rem, 8vw, 5.5rem); line-height: 1.05; margin: 0 0 1.25rem; }
+.hero__sub { font-size: clamp(1rem, 2.2vw, 1.2rem); color: var(--brown); margin: 0 auto 2.25rem; max-width: 36rem; }
+.btn { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600;
+  padding: .95rem 2rem; border-radius: 999px; border: 2px solid var(--ink); transition: background .25s, color .25s, transform .25s; }
+.btn:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); transform: translateY(-2px); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+.hero__img { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; object-position: top; margin: 0 auto 1.25rem; border: 4px solid var(--gold); box-shadow: 0 8px 24px rgba(26,26,26,.18); }
+
+/* ---------- Sticky bar ---------- */
+.bar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 1rem; min-height: var(--bar-h);
+  padding: .6rem 1.25rem; background: rgba(250,246,239,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.bar__years { display: flex; gap: .5rem; overflow-x: auto; flex: 1; scrollbar-width: none; padding: .15rem 0; }
+.bar__years::-webkit-scrollbar { display: none; }
+.pill { flex: none; background: transparent; border: 1.5px solid var(--line); border-radius: 999px; padding: .35rem .95rem;
+  font-weight: 500; font-size: .92rem; transition: all .25s; }
+.pill:hover { border-color: var(--gold); }
+.pill.is-active { background: var(--ink); border-color: var(--ink); color: var(--gold); }
+
+.toggle { flex: none; display: flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.toggle__btn { background: transparent; border: 0; padding: .4rem 1rem; font-size: .85rem; font-weight: 600; transition: background .25s, color .25s; }
+.toggle__btn.is-on { background: var(--ink); color: var(--paper); }
+
+/* ---------- Timeline (mobile first: line on the left) ---------- */
+.timeline { position: relative; max-width: 68rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
+.timeline::before { content: ""; position: absolute; top: 0; bottom: 0; left: 2.1rem; width: 2px; background: var(--line); }
+
+.event { position: relative; padding: 0 0 2.5rem 3rem; scroll-margin-top: calc(var(--bar-h) + 1.5rem);
+  opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.event.is-visible { opacity: 1; transform: none; }
+
+.event__dot { position: absolute; left: .55rem; top: 1.6rem; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--paper); border: 3px solid var(--gold); transition: transform .25s, background .25s; z-index: 2; }
+.event:hover .event__dot { transform: scale(1.35); background: var(--gold); }
+.event.is-active .event__dot { background: var(--gold); animation: pulse 1.8s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(201,162,39,.55); } 70% { box-shadow: 0 0 0 14px rgba(201,162,39,0); } 100% { box-shadow: 0 0 0 0 rgba(201,162,39,0); } }
+
+/* ---------- Card ---------- */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; transition: border-color .25s, box-shadow .25s; }
+.event.is-active .card { border-color: var(--gold); box-shadow: 0 10px 30px rgba(26,26,26,.08); }
+.card__head { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 1.25rem 1.4rem; }
+.card__year { font-family: var(--head); font-weight: 900; font-size: 2.1rem; color: var(--gold); line-height: 1; }
+.card__title { font-family: var(--head); font-weight: 700; font-size: 1.35rem; line-height: 1.25; margin: .35rem 0 0; }
+.card__summary { margin: .6rem 0 0; color: var(--brown); font-size: .97rem; }
+.card__more { display: inline-block; margin-top: .8rem; font-size: .85rem; font-weight: 600; border-bottom: 2px solid var(--gold); }
+.card__more::after { content: "Show details"; }
+.event.is-open .card__more::after { content: "Hide details"; }
+
+/* Slide-down: animates grid row from 0fr to 1fr */
+.detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s ease; }
+.event.is-open .detail { grid-template-rows: 1fr; }
+.detail__clip { overflow: hidden; }
+.detail__body { padding: 0 1.4rem 1.5rem; }
+.detail__img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; margin-bottom: 1.1rem; }
+.detail__ph { aspect-ratio: 16/9; border-radius: 10px; margin-bottom: 1.1rem; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--gold-soft), var(--paper)); border: 1px dashed var(--gold);
+  font-family: var(--head); font-size: 3.5rem; font-weight: 900; color: var(--gold); }
+.detail__loc { font-weight: 600; margin: 0 0 .7rem; }
+.detail__text { margin: 0 0 1.1rem; max-width: 62ch; }
+.detail__sig { margin: 0; padding: .9rem 1rem; background: var(--gold-soft); border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0; font-size: .95rem; }
+.detail__sig strong { font-family: var(--head); }
+
+/* View toggle: Detail View shows the card summary larger */
+body[data-view="detail"] .card__more { display: none; }
+body[data-view="detail"] .card__head { cursor: default; }
+
+/* ---------- Desktop: line in the center, cards alternate ---------- */
+@media (min-width: 860px) {
+  .timeline::before { left: 50%; transform: translateX(-50%); }
+  .event { width: 50%; padding: 0 3.25rem 3rem 0; }
+  .event:nth-child(even) { margin-left: 50%; padding: 0 0 3rem 3.25rem; }
+  .event__dot { left: auto; right: -9px; }
+  .event:nth-child(even) .event__dot { right: auto; left: -9px; }
+  .event { transform: translateX(-28px) translateY(0); }
+  .event:nth-child(even) { transform: translateX(28px); }
+  .event.is-visible, .event:nth-child(even).is-visible { transform: none; }
+}
+
+/* ---------- Footer ---------- */
+.footer { background: var(--ink); color: var(--paper); text-align: center; padding: 3.5rem 1.25rem; }
+.footer__quote { font-family: var(--head); font-size: clamp(1.2rem, 3vw, 1.7rem); max-width: 40rem; margin: 0 auto 1.25rem; color: var(--gold); }
+.footer__note { margin: .3rem 0; font-size: .85rem; opacity: .75; }
+
+.footer__img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 1.25rem; border: 3px solid var(--gold); }
+
+/* ---------- Small screens: let the toggle wrap under the years ---------- */
+@media (max-width: 600px) {
+  .bar { flex-wrap: wrap; }
+  .bar__years { flex-basis: 100%; }
+  .toggle { width: 100%; }
+  .toggle__btn { flex: 1; }
+}
+
+/* ---------- Respect "reduce motion" settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .event { opacity: 1; transform: none; }
+}
